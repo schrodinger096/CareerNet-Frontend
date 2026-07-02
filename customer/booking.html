@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Service | CareerNet</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="neo-nav">
+    <div class="neo-nav-container">
+      <a href="../index.html" class="logo-link">CareerNet</a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Main Site</a></li>
+        <li>
+          <div class="flex-gap-1" style="background: #eee; padding: 0.25rem 0.75rem; border: var(--border-thin);">
+            <img class="user-avatar-placeholder" src="" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #000; display: block;">
+            <span class="user-name-placeholder" style="font-weight: 700;">Client</span>
+          </div>
+        </li>
+        <li><a href="#" class="neo-btn logout-btn" style="padding: 0.4rem 1rem; font-size: 0.9rem; transform: none; box-shadow: 2px 2px 0px #000; background: var(--accent);">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="workers.html" class="sidebar-link active">🔍 Hire Workers</a>
+        <a href="my-bookings.html" class="sidebar-link">📅 My Bookings</a>
+        <a href="reviews.html" class="sidebar-link">⭐ My Reviews</a>
+        <a href="profile.html" class="sidebar-link">👤 My Profile</a>
+      </aside>
+
+      <!-- Main Booking panel -->
+      <section style="max-width: 800px;">
+        <header class="dashboard-header">
+          <h2>Request a Booking</h2>
+          <p style="font-weight: 500;">Provide your schedule dates and instructions to book this local professional.</p>
+        </header>
+
+        <div class="grid-2" style="align-items: start;">
+          <!-- Booking Form -->
+          <div class="neo-card">
+            <form id="booking-form">
+              <div class="neo-input-group">
+                <label for="date">Select Date</label>
+                <input type="date" id="date" class="neo-input" required>
+              </div>
+              <div class="neo-input-group">
+                <label for="time">Preferred Time</label>
+                <input type="time" id="time" class="neo-input" required>
+              </div>
+              <div class="neo-input-group">
+                <label for="hours">Duration (Hours)</label>
+                <input type="number" id="hours" class="neo-input" min="1" max="24" value="2" required>
+              </div>
+              <div class="neo-input-group">
+                <label for="description">Job Instructions & Details</label>
+                <textarea id="description" class="neo-input" rows="4" placeholder="Describe the job. E.g., 'Installing three ceiling fans and repairing a light switch in the kitchen.'" style="resize: none;" required></textarea>
+              </div>
+
+              <button type="submit" class="neo-btn secondary" style="width: 100%; margin-top: 1rem;">Confirm Booking Request</button>
+            </form>
+          </div>
+
+          <!-- Invoice Details Card -->
+          <div class="neo-card warning">
+            <h3 style="margin-bottom: 1.5rem; border-bottom: var(--border-thin); padding-bottom: 0.5rem;">Worker Details</h3>
+            
+            <div class="flex-gap-1" style="margin-bottom: 1.5rem;">
+              <img id="target-worker-avatar" src="" alt="" style="width: 60px; height: 60px; border-radius: 50%; border: var(--border-thin); object-fit: cover;">
+              <div>
+                <h4 id="target-worker-name" style="text-transform: none;">Worker Name</h4>
+                <p id="target-worker-title" style="font-size: 0.85rem; font-weight: 600; color: #333;">Service Title</p>
+              </div>
+            </div>
+
+            <div style="font-weight: 700; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+              <span>Hourly Rate:</span>
+              <span>$<span id="target-worker-rate">0</span>/hour</span>
+            </div>
+            
+            <div style="font-weight: 900; font-size: 1.25rem; border-top: var(--border-thin); padding-top: 1rem; margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <span>Estimated Cost:</span>
+              <span id="estimated-price" class="booking-price-tag">$0</span>
+            </div>
+
+            <div style="font-size: 0.8rem; font-weight: 500; margin-top: 1.5rem; border-top: 1px solid #000; padding-top: 1rem;">
+              ⚠️ Rates do not include material costs. Settled directly with the contractor.
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/booking.js"></script>
+  <script src="../js/logout.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Set min date to today's date
+      const today = new Date().toISOString().split('T')[0];
+      document.getElementById('date').min = today;
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerNet | Login</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/login.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="neo-nav">
+        <div class="neo-nav-container">
+            <a href="index.html" class="logo-link">CareerNet</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Login -->
+    <div class="auth-wrapper">
+
+        <div class="neo-card auth-card">
+
+            <div class="auth-header">
+                <h2>Welcome Back</h2>
+                <p>Sign in to your CareerNet account.</p>
+            </div>
+
+            <!-- Error Message -->
+            <div id="login-error" class="neo-alert danger" style="display:none;"></div>
+
+            <!-- Login Form -->
+            <form id="login-form">
+
+                <div class="neo-input-group">
+                    <label>Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        class="neo-input"
+                        placeholder="Enter your email"
+                        required>
+                </div>
+
+                <div class="neo-input-group">
+                    <label>Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        class="neo-input"
+                        placeholder="Enter your password"
+                        required>
+                </div>
+
+                <button type="submit" class="neo-btn secondary" style="width:100%;">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+                <p>
+                    Don't have an account?
+                    <a href="register.html">Register</a>
+                </p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/login.js"></script>
+
+</body>
+</html>

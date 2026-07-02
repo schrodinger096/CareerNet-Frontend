@@ -1,0 +1,439 @@
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&family=Outfit:wght@400;600;800;900&display=swap');
+
+:root {
+  --primary: #FFDE4D;      /* Saturated Neo Yellow */
+  --secondary: #3D3BF3;    /* Bold Neo Blue */
+  --accent: #FF6B8B;       /* Vibrant Neo Pink */
+  --success: #38E54D;      /* Vivid Neo Green */
+  --warning: #FF9F29;      /* Bright Neo Orange */
+  --bg: #F4F2DE;           /* Soft Neo Warm Background */
+  --bg-white: #FFFFFF;
+  --fg: #000000;
+  
+  --border: 3px solid var(--fg);
+  --border-thin: 2px solid var(--fg);
+  --shadow: 4px 4px 0px 0px var(--fg);
+  --shadow-lg: 8px 8px 0px 0px var(--fg);
+  --shadow-sm: 2px 2px 0px 0px var(--fg);
+  --transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Lexend', sans-serif;
+  color: var(--fg);
+}
+
+body {
+  background-color: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -0.5px;
+}
+
+/* Neo-Brutalist Layout Components */
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 1.5rem;
+}
+
+/* Navbars & Footers */
+.neo-nav {
+  background: var(--bg-white);
+  border-bottom: var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  padding: 1rem 1.5rem;
+}
+
+.neo-nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo-link {
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  font-weight: 900;
+  font-size: 1.8rem;
+  background: var(--primary);
+  padding: 0.25rem 0.75rem;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transform: rotate(-1deg);
+  transition: var(--transition);
+}
+
+.logo-link:hover {
+  transform: rotate(1deg) translate(-2px, -2px);
+  box-shadow: var(--shadow);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  list-style: none;
+}
+
+.nav-link {
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.5rem 1rem;
+  border: 2px solid transparent;
+  transition: var(--transition);
+}
+
+.nav-link:hover {
+  border: var(--border-thin);
+  background: var(--primary);
+  box-shadow: var(--shadow-sm);
+  transform: translate(-2px, -2px);
+}
+
+.nav-link.active {
+  background: var(--secondary);
+  color: var(--bg-white);
+  border: var(--border-thin);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav-link.active * {
+  color: var(--bg-white);
+}
+
+/* Neo-Brutalist Cards */
+.neo-card {
+  background: var(--bg-white);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+  position: relative;
+  transition: var(--transition);
+}
+
+.neo-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: var(--shadow-lg);
+}
+
+.neo-card.primary { background: var(--primary); }
+.neo-card.secondary { background: var(--secondary); }
+.neo-card.accent { background: var(--accent); }
+.neo-card.success { background: var(--success); }
+.neo-card.warning { background: var(--warning); }
+
+/* Neo-Brutalist Buttons */
+.neo-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--primary);
+  border: var(--border);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 0.75rem 1.5rem;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.95rem;
+  transition: var(--transition);
+}
+
+.neo-btn:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.neo-btn:active {
+  transform: translate(0px, 0px);
+  box-shadow: var(--shadow-sm);
+}
+
+.neo-btn.secondary { background: var(--secondary); color: var(--bg-white); }
+.neo-btn.secondary * { color: var(--bg-white); }
+.neo-btn.accent { background: var(--accent); }
+.neo-btn.success { background: var(--success); }
+.neo-btn.danger { background: var(--accent); }
+.neo-btn.outline { background: var(--bg-white); }
+
+/* Neo-Brutalist Form Inputs */
+.neo-input-group {
+  margin-bottom: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.neo-input-group label {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+}
+
+.neo-input {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  background: var(--bg-white);
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  outline: none;
+  transition: var(--transition);
+}
+
+.neo-input:focus {
+  background: #FFFDEC;
+  box-shadow: var(--shadow);
+  transform: translate(-2px, -2px);
+}
+
+/* Badges / Status Pills */
+.neo-badge {
+  display: inline-block;
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  border: var(--border-thin);
+  background: var(--bg-white);
+  box-shadow: 1px 1px 0px var(--fg);
+}
+
+.neo-badge.primary { background: var(--primary); }
+.neo-badge.secondary { background: var(--secondary); color: var(--bg-white); }
+.neo-badge.success { background: var(--success); }
+.neo-badge.warning { background: var(--warning); }
+.neo-badge.accent { background: var(--accent); }
+
+/* Footers */
+.neo-footer {
+  margin-top: auto;
+  background: var(--fg);
+  border-top: var(--border);
+  padding: 3rem 1.5rem;
+  color: var(--bg-white);
+}
+
+.neo-footer * {
+  color: var(--bg-white);
+}
+
+.neo-footer-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 3rem;
+}
+
+.neo-footer-brand h3 {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+  background: var(--primary);
+  color: var(--fg);
+  padding: 0.2rem 0.5rem;
+  border: var(--border-thin);
+  transform: rotate(-1deg);
+}
+
+.neo-footer-brand h3 * {
+  color: var(--fg);
+}
+
+.neo-footer-links h4 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+  border-bottom: 2px solid var(--primary);
+  display: inline-block;
+  padding-bottom: 0.25rem;
+}
+
+.neo-footer-links ul {
+  list-style: none;
+}
+
+.neo-footer-links ul li {
+  margin-bottom: 0.5rem;
+}
+
+.neo-footer-links ul li a {
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: var(--transition);
+}
+
+.neo-footer-links ul li a:hover {
+  color: var(--primary);
+  padding-left: 5px;
+}
+
+.neo-footer-bottom {
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid #333;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+/* Modals */
+.neo-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.neo-modal-backdrop.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.neo-modal {
+  background: var(--bg-white);
+  border: var(--border);
+  box-shadow: var(--shadow-lg);
+  max-width: 500px;
+  width: 90%;
+  padding: 2rem;
+  transform: scale(0.9);
+  transition: var(--transition);
+}
+
+.neo-modal-backdrop.active .neo-modal {
+  transform: scale(1);
+}
+
+.neo-modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+}
+
+.neo-modal-close {
+  background: var(--accent);
+  border: var(--border-thin);
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.neo-modal-close:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 1px 1px 0px #000;
+}
+
+/* Table styling for brutalism */
+.neo-table-container {
+  overflow-x: auto;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-white);
+  margin-bottom: 1.5rem;
+}
+
+.neo-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.neo-table th {
+  background: var(--primary);
+  font-weight: 800;
+  text-transform: uppercase;
+  padding: 1rem;
+  border-bottom: var(--border);
+  border-right: var(--border-thin);
+}
+
+.neo-table th:last-child {
+  border-right: none;
+}
+
+.neo-table td {
+  padding: 1rem;
+  border-bottom: var(--border-thin);
+  border-right: var(--border-thin);
+  font-weight: 500;
+}
+
+.neo-table td:last-child {
+  border-right: none;
+}
+
+.neo-table tr:last-child td {
+  border-bottom: none;
+}
+
+.neo-table tr:hover td {
+  background: #FFFDEC;
+}
+
+/* Grid Utilities */
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+.grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; }
+.grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+.flex-between { display: flex; justify-content: space-between; align-items: center; }
+.flex-gap-1 { display: flex; gap: 1rem; align-items: center; }
+
+/* Message / Notification Alert */
+.neo-alert {
+  padding: 1rem;
+  border: var(--border);
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  background: var(--bg-white);
+}
+.neo-alert.success { background: var(--success); }
+.neo-alert.danger { background: var(--accent); }
+.neo-alert.info { background: var(--secondary); color: var(--bg-white); }
+.neo-alert.info * { color: var(--bg-white); }

@@ -1,0 +1,26 @@
+/* Register Styles */
+@import url('login.css');
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 480px) {
+  .form-grid-2 {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.worker-fields {
+  border-top: var(--border-thin);
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.worker-fields h3 {
+  font-size: 1.1rem;
+  margin-bottom: 1rem;
+}

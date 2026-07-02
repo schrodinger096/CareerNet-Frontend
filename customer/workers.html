@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Workers | CareerNet</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/customer.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="neo-nav">
+    <div class="neo-nav-container">
+      <a href="../index.html" class="logo-link">CareerNet</a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Main Site</a></li>
+        <li>
+          <div class="flex-gap-1" style="background: #eee; padding: 0.25rem 0.75rem; border: var(--border-thin);">
+            <img class="user-avatar-placeholder" src="" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #000; display: block;">
+            <span class="user-name-placeholder" style="font-weight: 700;">Client</span>
+          </div>
+        </li>
+        <li><a href="#" class="neo-btn logout-btn" style="padding: 0.4rem 1rem; font-size: 0.9rem; transform: none; box-shadow: 2px 2px 0px #000; background: var(--accent);">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="workers.html" class="sidebar-link active">🔍 Hire Workers</a>
+        <a href="my-bookings.html" class="sidebar-link">📅 My Bookings</a>
+        <a href="reviews.html" class="sidebar-link">⭐ My Reviews</a>
+        <a href="profile.html" class="sidebar-link">👤 My Profile</a>
+      </aside>
+
+      <!-- Main Panel -->
+      <section>
+        <header class="dashboard-header">
+          <h2>Hire Verified Professionals</h2>
+          <p style="font-weight: 500;">Filter by trade service, compare hourly rates, and check previous client feedback.</p>
+        </header>
+
+        <!-- Filters Block -->
+        <div class="neo-card" style="margin-bottom: 2rem; background: var(--primary);">
+          <div class="search-bar-form">
+            <input type="text" id="search-worker" placeholder="Search by name, skills or keywords...">
+            <select id="filter-category">
+              <option value="">All Trades</option>
+              <option value="electrician">Electricians</option>
+              <option value="plumber">Plumbers</option>
+              <option value="carpenter">Carpenters</option>
+              <option value="hvac">HVAC Techs</option>
+            </select>
+            <select id="sort-workers">
+              <option value="">Sort By</option>
+              <option value="rating">Top Rated</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Workers List Grid -->
+        <div id="workers-list" class="grid-2">
+          <!-- JS rendered workers card list -->
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Worker Details Modal -->
+  <div id="worker-modal-backdrop" class="neo-modal-backdrop">
+    <div class="neo-modal" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+      <div class="neo-modal-header">
+        <h3 id="modal-worker-name" style="text-transform: none;">Worker Name</h3>
+        <button id="modal-close-btn" class="neo-modal-close">&times;</button>
+      </div>
+
+      <div class="worker-detail-header">
+        <img id="modal-worker-avatar" class="profile-avatar-large" src="" alt="">
+        <div>
+          <h4 id="modal-worker-title" style="text-transform: none; font-size: 1.25rem;">Electrician Expert</h4>
+          <div id="modal-worker-rating" class="rating-stars" style="margin-top: 0.25rem;"></div>
+          <div id="modal-worker-rate" style="font-weight: 800; font-size: 1.2rem; margin-top: 0.5rem; color: var(--secondary);"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Professional Bio</h4>
+        <p id="modal-worker-bio" style="font-size: 0.95rem; font-weight: 500; line-height: 1.4; color: #333;"></p>
+      </div>
+
+      <div style="margin-bottom: 1.5rem;">
+        <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">Verified Skills</h4>
+        <div id="modal-worker-skills" class="worker-skills"></div>
+      </div>
+
+      <div style="border-top: var(--border-thin); padding-top: 1.5rem;">
+        <h4 style="font-size: 1rem; margin-bottom: 1rem;">Client Reviews</h4>
+        <div id="modal-worker-reviews" style="max-height: 200px; overflow-y: auto; padding-right: 0.5rem;">
+          <!-- Loaded dynamically -->
+        </div>
+      </div>
+
+      <div style="margin-top: 2rem; display: flex; gap: 1rem;">
+        <a id="modal-book-btn" href="#" class="neo-btn secondary" style="flex-grow: 1;">Book This Pro</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/customer.js"></script>
+  <script src="../js/logout.js"></script>
+</body>
+</html>

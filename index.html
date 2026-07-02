@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerNet | Hire Top Local Professionals</title>
+  <meta name="description" content="CareerNet connects you with certified local electricians, plumbers, carpenters, and technicians. High contrast, fast hire, and secure bookings.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="neo-nav">
+    <div class="neo-nav-container">
+      <a href="index.html" class="logo-link">CareerNet</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link active">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link">Contact</a></li>
+        <li><a href="login.html" id="nav-login-btn" class="neo-btn" style="padding: 0.4rem 1rem; font-size: 0.9rem; transform: none; box-shadow: 2px 2px 0px #000;">Login / Join</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="container">
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Need a Job Done? Hire a Local Expert.</h1>
+        <p>Skip the endless searches. Find verified, rated local professionals for electrical, plumbing, carpentry, and HVAC projects. Hard-hitting work, zero hassle.</p>
+        <div class="hero-cta">
+          <a href="login.html?role=customer" class="neo-btn secondary">Hire a Worker</a>
+          <a href="register.html?role=worker" class="neo-btn outline">Apply as Worker</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <div class="hero-image-card">
+          <img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=500&h=350&fit=crop" alt="Electrician fixing a smart control panel board">
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="stats-bar neo-card primary">
+      <div class="stat-item">
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Verified Pros</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">2.4K</div>
+        <div class="stat-label">Jobs Done</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4.9/5</div>
+        <div class="stat-label">Client Rating</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">15m</div>
+        <div class="stat-label">Avg. Response</div>
+      </div>
+    </section>
+
+    <!-- Browse Categories -->
+    <section class="categories-section">
+      <h2 class="section-title">Popular Categories</h2>
+      <div class="category-grid">
+        <a href="login.html" class="neo-card category-card primary">
+          <span class="category-icon">⚡</span>
+          <span>Electrical</span>
+        </a>
+        <a href="login.html" class="neo-card category-card success">
+          <span class="category-icon">🔧</span>
+          <span>Plumbing</span>
+        </a>
+        <a href="login.html" class="neo-card category-card warning">
+          <span class="category-icon">🔨</span>
+          <span>Carpentry</span>
+        </a>
+        <a href="login.html" class="neo-card category-card accent">
+          <span class="category-icon">❄️</span>
+          <span>HVAC Tech</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Top Rated Workers Dynamic Section -->
+    <section class="featured-section">
+      <h2 class="section-title" style="background: var(--accent);">Top Rated Experts</h2>
+      <div class="featured-grid" id="featured-workers-container">
+        <!-- Rendered dynamically by script below -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="neo-footer">
+    <div class="neo-footer-grid">
+      <div class="neo-footer-brand">
+        <h3>CareerNet</h3>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">High-fidelity portal linking customers to certified blue-collar technicians. Styled under modern Neo-Brutalist layouts for swift, robust interaction.</p>
+      </div>
+      <div class="neo-footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="neo-footer-links">
+        <h4>Portals</h4>
+        <ul>
+          <li><a href="login.html?role=customer">Customer Area</a></li>
+          <li><a href="login.html?role=worker">Worker Area</a></li>
+          <li><a href="login.html?role=admin">Admin Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="neo-footer-bottom">
+      <p>&copy; 2026 CareerNet Inc. All rights reserved.</p>
+      <p>Built with Neo-Brutalist Aesthetics.</p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", async () => {
+      // Dynamic auth redirection for nav button
+      const token = getToken();
+      const role = getRole();
+      const navLoginBtn = document.getElementById("nav-login-btn");
+      if (token && role && navLoginBtn) {
+        navLoginBtn.textContent = "Dashboard";
+        navLoginBtn.href = getDashboardUrl(role);
+        navLoginBtn.style.background = "var(--success)";
+      }
+
+      // Render top workers dynamically
+      const container = document.getElementById("featured-workers-container");
+      if (container) {
+        let workers = [];
+        try {
+          workers = (await fetchWorkers()).filter(w => w.approved !== false && (!w.availability || w.availability === "Available"));
+        } catch (error) {
+          container.innerHTML = `<p>${error.message || "Unable to load workers right now."}</p>`;
+          return;
+        }
+        const topRated = [...workers].sort((a,b) => b.rating - a.rating).slice(0, 3);
+
+        if (topRated.length === 0) {
+          container.innerHTML = `<p>No available workers currently registered.</p>`;
+          return;
+        }
+
+        let html = "";
+        topRated.forEach(w => {
+          let starsHtml = "";
+          const rounded = Math.round(w.rating);
+          for(let i=1; i<=5; i++) {
+            starsHtml += i <= rounded ? `<span>&#9733;</span>` : `<span style="color:#ccc;">&#9734;</span>`;
+          }
+
+          html += `
+            <div class="neo-card worker-card">
+              <div class="worker-card-header">
+                <img class="worker-avatar" src="${w.profilePic}" alt="${w.name}">
+                <div class="worker-meta">
+                  <h3 style="text-transform:none;">${w.name}</h3>
+                  <p>${w.title}</p>
+                </div>
+              </div>
+              <div style="margin-bottom: 0.75rem;">
+                <div style="color: var(--warning); font-size:1.1rem; display:flex; gap:2px;">${starsHtml} <span style="color:#000; font-size:0.9rem; margin-left:5px;">(${w.rating})</span></div>
+              </div>
+              <p style="font-size:0.9rem; font-weight:500; margin-bottom:1rem; height:50px; overflow:hidden;">${w.bio}</p>
+              <div class="worker-skills" style="margin-bottom: 1.5rem;">
+                ${w.skills.slice(0, 3).map(s => `<span class="neo-badge">${s}</span>`).join(" ")}
+              </div>
+              <div class="worker-rate" style="margin-top:auto;">
+                <div>$${w.hourlyRate}/hr</div>
+                <a href="login.html?role=customer" class="neo-btn secondary" style="padding: 0.5rem 1rem;">Book Now</a>
+              </div>
+            </div>
+          `;
+        });
+        container.innerHTML = html;
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareerNet | Register</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/register.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="neo-nav">
+        <div class="neo-nav-container">
+            <a href="index.html" class="logo-link">CareerNet</a>
+
+            <ul class="nav-links">
+                <li><a href="index.html" class="nav-link">Home</a></li>
+                <li><a href="about.html" class="nav-link">About</a></li>
+                <li><a href="contact.html" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Register -->
+    <div class="auth-wrapper">
+
+        <div class="neo-card auth-card primary" style="max-width:550px;">
+
+            <div class="auth-header">
+                <h2>Create Your Account</h2>
+                <p>Register as a Customer or Worker.</p>
+            </div>
+
+            <!-- Role Selector -->
+
+            <div class="role-selector">
+
+                <div class="role-option active" data-role="CUSTOMER">
+                    Customer
+                </div>
+
+                <div class="role-option" data-role="WORKER">
+                    Worker
+                </div>
+
+            </div>
+
+            <!-- Error -->
+
+            <div id="register-error"
+                 class="neo-alert danger"
+                 style="display:none;">
+            </div>
+
+            <!-- Form -->
+
+            <form id="register-form">
+
+                <div class="neo-input-group">
+
+                    <label>Full Name</label>
+
+                    <input
+                        type="text"
+                        id="name"
+                        class="neo-input"
+                        placeholder="Enter your name"
+                        required>
+
+                </div>
+
+                <div class="neo-input-group">
+
+                    <label>Phone Number</label>
+
+                    <input
+                        type="text"
+                        id="phone"
+                        class="neo-input"
+                        placeholder="Enter phone number"
+                        required>
+
+                </div>
+
+                <div class="neo-input-group">
+
+                    <label>Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        class="neo-input"
+                        placeholder="Enter your email"
+                        required>
+
+                </div>
+
+                <div class="neo-input-group">
+
+                    <label>Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        class="neo-input"
+                        placeholder="Enter password"
+                        required>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="neo-btn secondary"
+                    style="width:100%;">
+
+                    Register
+
+                </button>
+
+            </form>
+
+            <div class="auth-footer">
+
+                <p>
+
+                    Already have an account?
+
+                    <a href="login.html">Login</a>
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/register.js"></script>
+
+</body>
+</html>

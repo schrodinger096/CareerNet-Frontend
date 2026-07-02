@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Worker Profile | CareerNet</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/worker.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="neo-nav">
+    <div class="neo-nav-container">
+      <a href="../index.html" class="logo-link">CareerNet</a>
+      <ul class="nav-links">
+        <li><a href="../index.html" class="nav-link">Main Site</a></li>
+        <li>
+          <div class="flex-gap-1" style="background: #eee; padding: 0.25rem 0.75rem; border: var(--border-thin);">
+            <img class="user-avatar-placeholder" src="" alt="" style="width: 32px; height: 32px; border-radius: 50%; object-fit: cover; border: 1px solid #000; display: block;">
+            <span class="user-name-placeholder" style="font-weight: 700;">Worker</span>
+          </div>
+        </li>
+        <li><a href="#" class="neo-btn logout-btn" style="padding: 0.4rem 1rem; font-size: 0.9rem; transform: none; box-shadow: 2px 2px 0px #000; background: var(--accent);">Logout</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Profile Content -->
+  <main class="container">
+    <div class="dashboard-layout">
+      <!-- Sidebar Navigation -->
+      <aside class="sidebar-nav">
+        <a href="dashboard.html" class="sidebar-link">📊 Dashboard</a>
+        <a href="booking-requests.html" class="sidebar-link">📥 Booking Requests</a>
+        <a href="completed-jobs.html" class="sidebar-link">✅ Completed Jobs</a>
+        <a href="profile.html" class="sidebar-link active">👤 My Profile</a>
+      </aside>
+
+      <!-- Main Profile panel -->
+      <section>
+        <header class="dashboard-header">
+          <h2>Worker Profile</h2>
+          <p style="font-weight: 500;">Review bio descriptions, hourly service prices, and list of skills visible to customers.</p>
+        </header>
+
+        <div class="neo-card">
+          <!-- Profile Card Header -->
+          <div class="profile-card" style="margin-bottom: 2rem;">
+            <img class="user-avatar-placeholder profile-avatar-large" src="" alt="">
+            <div>
+              <h3 class="user-name-placeholder" style="font-size: 1.5rem; text-transform: none;">Worker</h3>
+              <p class="user-role-placeholder" style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; background: var(--primary); display: inline-block; padding: 0.2rem 0.5rem; border: var(--border-thin); margin-top: 0.5rem;"></p>
+            </div>
+          </div>
+
+          <!-- Profile Form -->
+          <form id="profile-form">
+            <div class="grid-2">
+              <div class="neo-input-group">
+                <label for="profile-name">Full Name</label>
+                <input type="text" id="profile-name" class="neo-input" required>
+              </div>
+              <div class="neo-input-group">
+                <label for="profile-email">Email Address (Read-Only)</label>
+                <input type="email" id="profile-email" class="neo-input" readonly style="background: #f0f0f0; cursor: not-allowed;">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="neo-input-group">
+                <label for="profile-title">Professional Title</label>
+                <input type="text" id="profile-title" class="neo-input" required placeholder="e.g. Senior Electrician Expert">
+              </div>
+              <div class="neo-input-group">
+                <label for="profile-rate">Hourly Billing Rate ($)</label>
+                <input type="number" id="profile-rate" class="neo-input" required min="10" max="250">
+              </div>
+            </div>
+
+            <div class="grid-2">
+              <div class="neo-input-group">
+                <label for="profile-city">City Location</label>
+                <input type="text" id="profile-city" class="neo-input" required>
+              </div>
+              <div class="neo-input-group">
+                <label for="profile-skills">Skills (Comma-separated)</label>
+                <input type="text" id="profile-skills" class="neo-input" placeholder="e.g. Piping, Leak repair, Drain cleaning">
+              </div>
+            </div>
+
+            <div class="neo-input-group">
+              <label for="profile-bio">Professional Biography</label>
+              <textarea id="profile-bio" class="neo-input" rows="4" style="resize: none;" placeholder="Explain your services and project qualifications..."></textarea>
+            </div>
+
+            <button type="submit" class="neo-btn secondary" style="margin-top: 1.5rem;">Save Profile Updates</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Scripts -->
+  <script src="../js/config.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/worker.js"></script>
+  <script src="../js/logout.js"></script>
+</body>
+</html>

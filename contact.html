@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareerNet | Contact Us</title>
+  <meta name="description" content="Reach out to CareerNet help and support. Find answers to common questions in our FAQ grid.">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    /* Custom contact overrides */
+    .faq-item {
+      cursor: pointer;
+      margin-bottom: 1rem;
+    }
+    .faq-question {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 1.1rem;
+    }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: all 0.25s cubic-bezier(0, 1, 0, 1);
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-top: 0;
+      color: #333;
+    }
+    .faq-item.active .faq-answer {
+      max-height: 200px;
+      margin-top: 1rem;
+    }
+    .faq-icon {
+      transition: transform 0.2s ease;
+      font-size: 1.5rem;
+    }
+    .faq-item.active .faq-icon {
+      transform: rotate(45deg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="neo-nav">
+    <div class="neo-nav-container">
+      <a href="index.html" class="logo-link">CareerNet</a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="nav-link">Home</a></li>
+        <li><a href="about.html" class="nav-link">About</a></li>
+        <li><a href="contact.html" class="nav-link active">Contact</a></li>
+        <li><a href="login.html" id="nav-login-btn" class="neo-btn" style="padding: 0.4rem 1rem; font-size: 0.9rem; transform: none; box-shadow: 2px 2px 0px #000;">Login / Join</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top: 3rem; padding-bottom: 3rem;">
+    <header style="margin-bottom: 3rem; text-align: center;">
+      <h1 class="section-title" style="background: var(--warning); font-size: 3rem;">Get In Touch</h1>
+      <p style="font-size: 1.25rem; font-weight: 500; max-width: 600px; margin: 1.5rem auto 0; text-align: center;">
+        Got questions? We've got answers. Send us a message or browse our frequently asked questions below.
+      </p>
+    </header>
+
+    <div class="grid-2" style="margin-bottom: 4rem; align-items: start;">
+      <!-- Contact Form Card -->
+      <div class="neo-card">
+        <h2 style="font-size: 1.8rem; margin-bottom: 1.5rem;">Send a Message</h2>
+        <div id="contact-alert" class="neo-alert success" style="display: none;">
+          <p>Message sent successfully! We will get back to you shortly.</p>
+        </div>
+        <form id="contact-form">
+          <div class="neo-input-group">
+            <label for="c-name">Your Name</label>
+            <input type="text" id="c-name" class="neo-input" placeholder="John Doe" required>
+          </div>
+          <div class="neo-input-group">
+            <label for="c-email">Your Email</label>
+            <input type="email" id="c-email" class="neo-input" placeholder="john@example.com" required>
+          </div>
+          <div class="neo-input-group">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" class="neo-input" placeholder="Booking Inquiry" required>
+          </div>
+          <div class="neo-input-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" class="neo-input" rows="5" placeholder="Write your thoughts..." style="resize: none;" required></textarea>
+          </div>
+          <button type="submit" class="neo-btn secondary" style="width: 100%; margin-top: 1rem;">Send Message</button>
+        </form>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div>
+        <h2 class="section-title" style="font-size: 1.8rem; background: var(--success); margin-bottom: 1.5rem; transform: rotate(1deg);">F.A.Q.</h2>
+        
+        <div class="neo-card faq-item">
+          <div class="faq-question">
+            <span>How does billing work?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Billing is done directly relative to the worker's listed hourly rate and hours worked. The estimated total price is calculated during booking, and payments are settled after the job is marked completed.
+          </div>
+        </div>
+
+        <div class="neo-card faq-item warning">
+          <div class="faq-question">
+            <span>How do you verify worker qualifications?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Our system administrators manually check trades certification documents, ID records, and business references for every worker applicant prior to granting platform authorization.
+          </div>
+        </div>
+
+        <div class="neo-card faq-item primary">
+          <div class="faq-question">
+            <span>Can I cancel a booking request?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            Yes, booking requests can be cancelled directly by the customer from the "My Bookings" menu at any time before the worker accepts the job.
+          </div>
+        </div>
+
+        <div class="neo-card faq-item accent">
+          <div class="faq-question">
+            <span>What if I have an issue with the service?</span>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            If you experience any issues, please submit a detailed review explaining the problem. You can also reach our admin support line directly at support@careernet.com.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="neo-footer">
+    <div class="neo-footer-grid">
+      <div class="neo-footer-brand">
+        <h3>CareerNet</h3>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">High-fidelity portal linking customers to certified blue-collar technicians. Styled under modern Neo-Brutalist layouts for swift, robust interaction.</p>
+      </div>
+      <div class="neo-footer-links">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="neo-footer-links">
+        <h4>Portals</h4>
+        <ul>
+          <li><a href="login.html?role=customer">Customer Area</a></li>
+          <li><a href="login.html?role=worker">Worker Area</a></li>
+          <li><a href="login.html?role=admin">Admin Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="neo-footer-bottom">
+      <p>&copy; 2026 CareerNet Inc. All rights reserved.</p>
+      <p>Built with Neo-Brutalist Aesthetics.</p>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/auth.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      // Session navbar updates
+      const token = getToken();
+      const role = getRole();
+      const navLoginBtn = document.getElementById("nav-login-btn");
+      if (token && role && navLoginBtn) {
+        navLoginBtn.textContent = "Dashboard";
+        navLoginBtn.href = getDashboardUrl(role);
+        navLoginBtn.style.background = "var(--success)";
+      }
+
+      // FAQs Accordion toggle
+      const faqItems = document.querySelectorAll(".faq-item");
+      faqItems.forEach(item => {
+        item.addEventListener("click", () => {
+          // Toggle active class on clicked item
+          item.classList.toggle("active");
+        });
+      });
+
+      // Contact Form submit
+      const form = document.getElementById("contact-form");
+      const alertBox = document.getElementById("contact-alert");
+      if (form) {
+        form.addEventListener("submit", (e) => {
+          e.preventDefault();
+          form.reset();
+          alertBox.style.display = "block";
+          window.scrollTo({ top: alertBox.offsetTop - 120, behavior: 'smooth' });
+          setTimeout(() => {
+            alertBox.style.display = "none";
+          }, 5000);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
