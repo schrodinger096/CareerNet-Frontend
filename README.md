@@ -24,38 +24,6 @@ The application uses pure frontend components. Business logic (bookings, review 
 
 ---
 
-## 👥 Simulated Credentials (Passwords: `password123`)
-Use these accounts to test the portals:
-
-### 1. Customer Roles
-- **Alice Johnson**
-  - **Email**: `alice@customer.com`
-  - **Password**: `password123`
-- **Bob Thompson**
-  - **Email**: `bob@customer.com`
-  - **Password**: `password123`
-
-### 2. Worker Roles (Trades Professionals)
-- **Marcus Vance** (Senior Electrician - Active)
-  - **Email**: `marcus@careernet.com`
-  - **Password**: `password123`
-- **Elena Rostova** (Master Plumber - Active)
-  - **Email**: `elena@careernet.com`
-  - **Password**: `password123`
-- **Sophia Chen** (HVAC Tech - **Pending Approval**)
-  - **Email**: `sophia@careernet.com`
-  - **Password**: `password123`
-  - *Note: Sophia cannot log in until approved in the Admin portal.*
-
-### 3. Administrator Role
-- **System Admin**
-  - **Email**: `admin@careernet.com`
-  - **Password**: `admin123`
-
----
-
-## 🚀 Getting Started & Local Server
-Since the application uses absolute/relative pathways to navigate files, you can double-click `index.html` to run locally, or start a local web development server using standard utilities:
 
 ```bash
 # Start a simple HTTP server in the root directory
