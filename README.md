@@ -11,7 +11,7 @@ The interface is designed with a premium, state-of-the-art **Neo-Brutalist** aes
 - **Sharp hard-edged box shadows** (`4px 4px 0px #000000`).
 - **Heavy typography** using Google Fonts **Outfit** and **Lexend**.
 - Smooth hover animations where buttons and cards offset themselves diagonally (`transform: translate(-3px, -3px)`) and expand their shadows.
-
+Testing    
 ---
 
 ## 🛠️ Tech Stack & Simulated State
